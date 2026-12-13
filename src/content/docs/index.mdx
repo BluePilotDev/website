@@ -1,0 +1,43 @@
+---
+title: BluePilot Docs
+description: Guides, troubleshooting and release notes for BluePilot, openpilot tuned for Ford vehicles.
+template: splash
+hero:
+  tagline: Openpilot, tuned for Ford. Guides, troubleshooting and release notes for BluePilot.
+  actions:
+    - text: Getting started
+      link: /getting-started/
+      icon: right-arrow
+    - text: Releases & News
+      link: /blog/
+      variant: minimal
+    - text: Hardware store
+      link: https://bluepilot.dev/
+      icon: external
+      variant: minimal
+---
+
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+:::note[This site is being set up]
+Articles are moving here from bluepilot.dev. Until they're all here, some sections are empty.
+:::
+
+BluePilot is a fork of openpilot developed for Ford vehicles, built on sunnypilot. It runs on a comma device
+(comma 3X or comma four) with a harness that taps into your vehicle.
+
+<CardGrid>
+	<LinkCard title="Getting Started" href="/getting-started/" description="Which version to install, installation videos, vehicle compatibility." />
+	<LinkCard title="Troubleshooting" href="/troubleshooting/" description="Answers to the questions that come up most." />
+	<LinkCard title="Settings & Tuning" href="/settings-and-tuning/" description="What each BluePilot setting does, and the ones we recommend." />
+	<LinkCard title="Ford Controls" href="/ford-controls/" description="How Ford's lane-keeping and cruise systems work, and what that means for openpilot." />
+	<LinkCard title="Torque Interceptor" href="/torque-interceptor/" description="The BluePilot Torque Interceptor project and its safety approach." />
+	<LinkCard title="Releases & News" href="/blog/" description="Release announcements and project news." />
+</CardGrid>
+
+## Help and contributing
+
+- Ask questions on the [BluePilot Discord](https://discord.gg/NvPz2SZdR).
+- Report bugs on [GitHub Issues](https://github.com/BluePilotDev/bluepilot/issues).
+- Found a mistake on this site? Every page has an **Edit page** link at the bottom. The site's source is
+  [BluePilotDev/website](https://github.com/BluePilotDev/website).

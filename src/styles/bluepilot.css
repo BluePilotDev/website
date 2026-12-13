@@ -1,0 +1,66 @@
+/*
+ * BluePilot colours and fonts, taken from the bluepilot.dev templates:
+ * navy #0A1220 (header/footer), brand blue #3B7CE8,
+ * Saira for headings, Public Sans for text, IBM Plex Mono for code.
+ */
+
+:root {
+	--sl-font: 'Public Sans', system-ui, sans-serif;
+	--sl-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+	--bp-font-display: 'Saira', 'Public Sans', sans-serif;
+
+	/* Dark theme (default) */
+	--sl-color-accent-low: #142a52;
+	--sl-color-accent: #3b7ce8;
+	--sl-color-accent-high: #b9d0f7;
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #e6ebf2;
+	--sl-color-gray-2: #c3ccd9;
+	--sl-color-gray-3: #94a3b8;
+	--sl-color-gray-4: #64748b;
+	--sl-color-gray-5: #334155;
+	--sl-color-gray-6: #131d30;
+	--sl-color-black: #0a1220;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d6e4fb;
+	--sl-color-accent: #1f5fcc;
+	--sl-color-accent-high: #0f2f66;
+	--sl-color-white: #0a1220;
+	--sl-color-gray-1: #1f2937;
+	--sl-color-gray-2: #334155;
+	--sl-color-gray-3: #475569;
+	--sl-color-gray-4: #64748b;
+	--sl-color-gray-5: #d7dee8;
+	--sl-color-gray-6: #eef1f6;
+	--sl-color-gray-7: #f7f8fa;
+	--sl-color-black: #ffffff;
+}
+
+/* Headings and the site title in Saira, like bluepilot.dev */
+.site-title,
+h1#_top,
+.sl-markdown-content :is(h1, h2, h3),
+.hero h1 {
+	font-family: var(--bp-font-display);
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+
+/* Navy header bar with a blue rule under it, in both themes */
+header.header {
+	background-color: #0a1220;
+	border-bottom: 3px solid #3b7ce8;
+}
+header.header .site-title {
+	color: #ffffff;
+}
+:root[data-theme='light'] header.header {
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #e6ebf2;
+	--sl-color-gray-2: #c3ccd9;
+	--sl-color-gray-5: #334155;
+	--sl-color-gray-6: #131d30;
+	--sl-color-black: #0a1220;
+}
