@@ -1,0 +1,20 @@
+---
+title: What is “the Model”, why does it change so often, and why can’t we fix problem x/y/z on Fords?
+description: It is helpful to understand some core aspects of the OpenPilot software package to determine which things might could be improved by vehicle specific…
+sidebar:
+  label: What is "the model"?
+  order: 1
+lastUpdated: 2025-10-10T12:00:00Z
+wp_url: https://bluepilot.dev/2025/07/13/what-isthe-model-why-does-it-change-so-often-and-why-cant-we-fix-problem-x-y-z-on-fords/
+---
+
+It is helpful to understand some core aspects of the OpenPilot software package to determine which things might could be improved by vehicle specific controls, and which ones cannot.
+
+There are 3 main components to deal with:
+
+-   The Model.
+    -   The model is the Artificial Intelligence Algorithm that is driving the car, think of it as your digital chauffer. Just like every human driver has their own style and quirks, so do AI drivers. The model is a component of the software that analyzes the available data of the environment and the vehicle data (video, canbus data, accelerometers, etc) and determines what path the vehicle should take. The model is a core component of all OpenPilot branches (openpilot, SunnyPilot, dragonpilot, frogpilot, bluepilot and on and on). The model is produced by Comma.ai (the same company that makes the Comma3x hardware) and usually is denoted by a two-word nick name which is derived as some play on words for the feature that Comma was trying to focus on when they produced the model (Duck Amigo, FarmVille, Blue Diamond, etc). The model is not a typical piece of software you would read in a code editor like Java, or python, or Visual Basic, rather it is in a machine learning language powered by AI. Machine Learning and AI outputs are heavily influenced by the data the they are trained on. Each time Comma produces a new model, they are using either new data (gathered from all of the Commas driving around in our vehicles), or they have organized the data and put an emphasis on something different they want the AI to learn from. Typically, if the undesired behavior we are seeing is related to "what the vehicle should do" then it is model related and much more difficult for vehicle specific code to adjust. The most common example that comes up is not completely stopping at stop signs. The model is what sets the target speed, and if approaching a stop sign it decides to only slow down to 14 mph, then there is nothing a coder can do in the Ford logic to come to a complete stop. The Ford logic isn't analyzing the environment and seeing stop signs, that is "the model". Most of the time when the issue is the model, our only course of action is to wait for the model to get better.
+-   Control Code
+    -   The control code is where 95% of vehicle custom logic is implemented. This is the code that takes "what the vehicle should do" from the model and translates it into "how the vehicle should do it". Control code takes an "acceleration" and "target speed" from the model, and determines how much gas or brake to apply. Sometimes we can utilize control code to offset some model deficiencies. A current example is that the model frequently calls for too aggressive path on lane changes, resulting in jerky moves. Since one of the outputs of the model is "lane change state", the coders are able to use the control code to only apply a percentage of the models requested lateral movement into the vehicles steering commands because it is known there is a lane change active and it will be too aggressive.
+-   Panda
+    -   Panda is the safety portion of the software package. It continuously monitors all of the other programs within the software stack to make sure they are executing properly and not hung up, and then also monitors all signals that the control code asks for before it will allow them to be pass on to the canbus to ensure that the signals being sent will not cause a movement that is considered unsafe by having too high of change in acceleration, either on the longitudinal or lateral axis.

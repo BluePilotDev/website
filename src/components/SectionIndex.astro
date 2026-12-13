@@ -1,0 +1,28 @@
+---
+// Lists the articles in one section folder (src/content/docs/<dir>/), in sidebar order, with their descriptions.
+// Used on each section's overview page, so new articles show up there without editing the overview.
+import { getCollection } from 'astro:content';
+import { LinkCard } from '@astrojs/starlight/components';
+
+interface Props {
+	dir: string;
+}
+const { dir } = Astro.props;
+
+const entries = (await getCollection('docs', (e) => e.id.startsWith(`${dir}/`) && e.id !== `${dir}/index`)).sort(
+	(a, b) =>
+		(a.data.sidebar?.order ?? Number.MAX_SAFE_INTEGER) - (b.data.sidebar?.order ?? Number.MAX_SAFE_INTEGER) ||
+		a.data.title.localeCompare(b.data.title),
+);
+---
+
+<div class="bp-section-index">
+	{entries.map((e) => <LinkCard title={e.data.title} href={`/${e.id}/`} description={e.data.description} />)}
+</div>
+
+<style>
+	.bp-section-index {
+		display: grid;
+		gap: 0.75rem;
+	}
+</style>

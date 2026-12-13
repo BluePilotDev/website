@@ -64,3 +64,24 @@ header.header .site-title {
 	--sl-color-gray-6: #131d30;
 	--sl-color-black: #0a1220;
 }
+
+/* Embedded videos (YouTube, VideoPress) and polls in articles */
+.sl-markdown-content iframe.bp-video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	height: auto;
+	border: 0;
+	border-radius: 0.5rem;
+}
+.sl-markdown-content iframe.bp-video-portrait {
+	aspect-ratio: 9 / 16;
+	max-width: 22rem;
+}
+.sl-markdown-content iframe.bp-poll {
+	display: block;
+	width: 100%;
+	max-width: 40rem;
+	height: 30rem;
+	border: 0;
+}
