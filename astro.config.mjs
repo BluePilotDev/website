@@ -31,6 +31,7 @@ export default defineConfig({
 			},
 			// One sidebar group per category. Each group lists every page in its folder.
 			sidebar: [
+				{ label: 'FAQ', link: '/faq/' },
 				{ label: 'Getting Started', items: [{ autogenerate: { directory: 'getting-started' } }] },
 				{ label: 'Troubleshooting', items: [{ autogenerate: { directory: 'troubleshooting' } }] },
 				{ label: 'Settings & Tuning', items: [{ autogenerate: { directory: 'settings-and-tuning' } }] },
@@ -44,6 +45,7 @@ export default defineConfig({
 					navigation: 'header-end',
 					authors: {
 						ajzride: { name: 'ajzride' },
+						'anthony-gambino': { name: 'Anthony Gambino' },
 					},
 				}),
 			],

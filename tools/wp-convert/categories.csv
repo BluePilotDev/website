@@ -1,0 +1,41 @@
+﻿post_id,date,title,old_url,words,suggested_category,category,tags,notes
+82,2025-07-12,Welcome To BluePilot!,https://bluepilot.dev/2025/07/12/welcome/,131,News,,,
+100,2025-07-13,"What is “the Model”, why does it change so often, and why can’t we fix problem x/y/z on Fords?",https://bluepilot.dev/2025/07/13/what-isthe-model-why-does-it-change-so-often-and-why-cant-we-fix-problem-x-y-z-on-fords/,626,Ford Controls,,,
+104,2025-07-13,How do Ford Lateral Controls Work and Why Are They Such a Challenge for OpenPilot?,https://bluepilot.dev/2025/07/13/how-do-ford-lateral-controls-work-and-why-are-they-such-a-challenge-for-openpilot/,697,Ford Controls,,,
+107,2025-07-13,Desired Curvature versus Predicted Curvature and why it matters for Ford,https://bluepilot.dev/2025/07/13/desired-curvature-versus-predicted-curvature-and-why-it-matters-for-ford/,608,Ford Controls,,,
+94,2025-07-13,BluePilot Version History,https://bluepilot.dev/2025/07/13/bluepilot-version-history/,1378,Releases,,,
+119,2025-07-13,Which Version of BluePilot Should I Install?,https://bluepilot.dev/2025/07/13/which-version-of-bluepilot-should-i-install/,157,Getting Started,,,
+125,2025-07-13,My Device is Stuck at the Comma Logo While Installing BluePilot,https://bluepilot.dev/2025/07/13/my-device-is-stuck-at-the-comma-logo-while-installing-bluepilot/,170,Troubleshooting,,,
+212,2025-07-25,BluePilot 4.0 Release,https://bluepilot.dev/2025/07/25/bluepilot-4-0-release/,368,Releases,,,
+229,2025-07-28,Why is Experimental Mode Greyed Out,https://bluepilot.dev/2025/07/28/why-is-experimental-mode-greyed-out/,48,Troubleshooting,,,
+233,2025-07-29,My Ford has Lane Keep Assist and Adaptive Cruise Control.  Why do you idiots keep telling me it can’t work with OpenPilot,https://bluepilot.dev/2025/07/29/my-ford-has-lane-keep-assist-and-adaptive-cruise-control-why-do-you-idiots-keep-telling-me-it-cant-work-with-openpilot/,327,Getting Started,,,compatibility question; could be Troubleshooting
+272,2025-08-01,On BluePilot 4.0 I Cannot Switch Models / The Only Model Available is Tomb Raider,https://bluepilot.dev/2025/08/01/on-bluepilot-4-0-i-cannot-switch-models-the-only-model-available-is-tomb-raider/,40,Troubleshooting,,,
+318,2025-08-09,On my CANFD Ford I Occasionally Get Radar Errors when using bp-3.x or 4.x,https://bluepilot.dev/2025/08/09/on-my-canfd-ford-i-occasionally-get-radar-errors-when-using-bp-3-x-or-newer/,259,Troubleshooting,,,
+330,2025-08-10,I Cannot Modify A Setting or Certain Settings are Greyed Out,https://bluepilot.dev/2025/08/10/i-cannot-modify-a-setting-or-certain-settings-are-greyed-out/,34,Troubleshooting,,,
+339,2025-08-13,Confirmed TRON Status List,https://bluepilot.dev/2025/08/13/confirmed-tron-status-list/,244,Getting Started,,,
+365,2025-08-15,CANFD Installation Video Links,https://bluepilot.dev/2025/08/15/canfd-installation-video-links/,65,Getting Started,,,
+378,2025-08-15,I installed BluePilot but when I crank my vehicle nothing happens or I get a canbus error and alerts on my dash,https://bluepilot.dev/2025/08/15/i-installed-bluepilot-but-when-i-crank-my-vehicle-nothing-happens-or-i-get-a-canbus-error-and-alerts-on-my-dash/,336,Troubleshooting,,,
+464,2025-10-28,BluePilot 5.0 Beta Release,https://bluepilot.dev/2025/10/28/bluepilot-5-0-beta-release/,679,Releases,,,
+476,2025-11-06,BluePilot Dock Install and Maintenance,https://bluepilot.dev/2025/11/06/bluepilot-dock-install-and-maintenance/,0,Getting Started,,,video only (YouTube)
+481,2025-11-11,"Documenting Ford CANFD ADAS Lateral Control (Lane Keeping, Lane Centering, BlueCruise)",https://bluepilot.dev/2025/11/11/understanding-the-ford-canfd-adas-lateral-control-lane-keeping-lane-centering-bluecruise/,1132,Ford Controls,,,
+524,2025-11-25,BluePilot 5.0 Release Announcement,https://bluepilot.dev/2025/11/25/bluepilot-5-0-release-announcement/,728,Releases,,,
+544,2025-12-17,BluePilot on the Comma4,https://bluepilot.dev/2025/12/17/bluepilot-on-the-comma4/,354,Getting Started,,,install notes for the comma 4; could be Releases
+582,2026-01-07,What Exactly are the limits of Ford Lane Assist Signals,https://bluepilot.dev/2026/01/07/what-exactly-are-the-limits-of-ford-lane-assist-signals/,667,Ford Controls,,,
+634,2026-02-19,"Red Lights, Traffic Jams and ADAS Limitations",https://bluepilot.dev/2026/02/19/red-lights-traffic-jams-and-adas-limitations/,562,Ford Controls,,,has a VideoPress video to move to YouTube
+648,2026-02-23,Thoughts on Ford Longitudinal Control (Adaptive Cruise Control),https://bluepilot.dev/2026/02/23/thoughts-on-ford-longitudinal-control-adaptive-cruise-control/,1135,Ford Controls,,,
+611,2026-02-28,BluePilot Specific Parameters and Tuning,https://bluepilot.dev/2026/02/28/bluepilot-specific-parameters-and-tuning/,1979,Settings & Tuning,,,
+680,2026-02-28,BluePilot 6.0 is Now in Open Beta (Updated 03.05.2026),https://bluepilot.dev/2026/02/28/bluepilot-6-0-is-now-in-open-beta/,255,Releases,,,
+733,2026-03-19,BluePilot Most Frequently Reccomended Settings,https://bluepilot.dev/2026/03/19/bluepilot-most-frequently-reccomended-settings/,227,Settings & Tuning,,,
+743,2026-03-21,BluePilot 6.0 has Exited Beta Testing and is Now Available for General Use,https://bluepilot.dev/2026/03/21/bluepilot-6-0-has-exited-beta-testing-and-is-now-available-for-general-use/,243,Releases,,,
+765,2026-03-26,The Beginner’s Guide to BluePilot on Ford Vehicles,https://bluepilot.dev/2026/03/26/the-beginners-guide-to-bluepilot-on-ford-vehicles/,3040,Getting Started,,,
+811,2026-04-27,Ford LKA OpenPilot Progress,https://bluepilot.dev/2026/04/27/ford-lka-openpilot-progress/,175,Ford Controls,,,has a VideoPress video to move to YouTube
+865,2026-06-16,Bypassing the Ford PSCM: first look at a Ford Torque Interceptor,https://bluepilot.dev/2026/06/16/bypassing-the-ford-pscm-a-first-look-at-a-ford-torque-interceptor/,2379,Torque Interceptor,,,
+883,2026-06-17,A word on the safety of a torque interceptor,https://bluepilot.dev/2026/06/17/a-word-on-the-safety-of-a-torque-interceptor/,391,Torque Interceptor,,,
+938,2026-07-15,BluePilot 7.0 – The Return of Angle Control (it wasn’t the model’s fault),https://bluepilot.dev/2026/07/15/bluepilot-7-0-the-return-of-angle-control-it-wasnt-the-models-fault/,1827,Ford Controls,,,7.0 release article about angle control; could be Releases too
+979,2026-07-17,BluePilot 7.0 is Now Live,https://bluepilot.dev/2026/07/17/bluepilot-7-0-is-now-live/,49,Releases,,,
+1053,2026-10-27,The BluePilot Torque Interceptor Safety Overview,https://bluepilot.dev/2026/10/27/the-bluepilot-torque-interceptor-safety-overview/,3154,Torque Interceptor,,,
+1071,2026-10-27,October 2026 Torque Interceptor Update,https://bluepilot.dev/2026/10/27/october-2026-torque-interceptor-update/,399,Torque Interceptor,,,
+1086,2026-10-30,New BluePilot Discord Server,https://bluepilot.dev/2026/10/30/new-bluepilot-discord-server/,34,News,,,
+1101,2026-11-24,BluePilot Agnos Flasher Now Available,https://bluepilot.dev/2026/11/24/bluepilot-agnos-flasher-now-available/,55,News,,,could be Getting Started
+1143,2026-11-29,An Update on Branch Naming,https://bluepilot.dev/2026/11/29/an-update-on-branch-naming/,281,News,,,
+1151,2026-11-29,BluePilot 7.1 is going live today,https://bluepilot.dev/2026/11/29/bluepilot-7-1-is-going-live-today/,109,Releases,,,

@@ -19,10 +19,13 @@ it opens a pull request. A full contributor guide is coming.
 |---|---|
 | `src/content/docs/<section>/` | Articles, one Markdown file each. Sections: `getting-started`, `troubleshooting`, `settings-and-tuning`, `ford-controls`, `torque-interceptor` |
 | `src/content/docs/blog/` | Release announcements and news |
+| `src/content/docs/faq.md` | Frequently asked questions |
+| `src/assets/articles/<article>/` | Images used by an article |
 | `src/content/docs/index.mdx` | Home page |
 | `src/styles/bluepilot.css` | Colours and fonts |
 | `astro.config.mjs` | Site settings and the sidebar |
 | `src/content.config.ts` | Front matter fields an article may have |
+| `tools/wp-convert/` | The one-time WordPress conversion, and the old-URL → new-URL redirect map |
 
 ## Running it locally
 
