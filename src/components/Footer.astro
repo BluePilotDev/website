@@ -1,0 +1,20 @@
+---
+// Starlight's own footer (edit link, last updated, prev/next), plus the BluePilot notice and license.
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<p class="bp-notice">
+	BluePilot is not affiliated with comma.ai or Ford Motor Company. Use at your own risk.
+	Content is licensed under{' '}
+	<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+	Hardware is sold at <a href="https://bluepilot.dev/">bluepilot.dev</a>.
+</p>
+
+<style>
+	.bp-notice {
+		margin-top: 1.5rem;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+</style>
