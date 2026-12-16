@@ -11,7 +11,8 @@ request and publishes `main` to GitHub Pages.
 ## Fixing or adding an article
 
 The quickest way is the **Edit page** link at the bottom of any page. It opens the file in GitHub's editor, and saving
-it opens a pull request. A full contributor guide is coming.
+it opens a pull request. A full contributor guide is coming. If you use an AI agent, it should follow
+[AGENTS.md](AGENTS.md), which is also the site's house style.
 
 ## Where things are
 
