@@ -9,7 +9,13 @@ interface Props {
 }
 const { dir } = Astro.props;
 
-const entries = (await getCollection('docs', (e) => e.id.startsWith(`${dir}/`) && e.id !== `${dir}/index`)).sort(
+// Drafts (`draft: true`) are left out of production builds, so they are listed only in `npm run dev`.
+const entries = (
+	await getCollection(
+		'docs',
+		(e) => e.id.startsWith(`${dir}/`) && e.id !== `${dir}/index` && !(import.meta.env.PROD && e.data.draft),
+	)
+).sort(
 	(a, b) =>
 		(a.data.sidebar?.order ?? Number.MAX_SAFE_INTEGER) - (b.data.sidebar?.order ?? Number.MAX_SAFE_INTEGER) ||
 		a.data.title.localeCompare(b.data.title),
