@@ -24,19 +24,22 @@ There are three ways to do this with BluePilot today:
 |---|---|---|---|
 | Made by | comma (official) | NVIDIA hardware, JetLink software | Apple hardware, JetLink software |
 | comma device | comma four only | comma four or comma 3X | comma four or comma 3X |
-| Rough cost | $899 ready to drive | about $450 to $500 | $0 to $80 if you already own a suitable phone |
-| Setup | Plug in | About an hour, needs a monitor and keyboard once | Install an app, plug in |
+| Rough cost, with the BluePilot mount | $989 (ready-to-drive kit $899, mount $90) | about $510 to $590 | about $0 to $130 if you already own a suitable device |
+| Setup | Plug in | About an hour, needs a monitor and keyboard once, plus fuse-box wiring | Install an app, plug in |
 | Status | Official comma product | Experimental | Experimental |
-| BluePilot mount | Yes, with protective grill | Yes, needs a specific case | No, use a phone mount |
+| BluePilot release | 7.1 and newer | 7.1 and newer | 7.1 and newer |
+| BluePilot mount | Yes, $90, with protective grill | Yes, $60, needs a specific case | No, use a phone mount |
 
-<!-- TODO: confirm the BluePilot release each option needs. 7.1 release notes name "Chestnut eGPU or JetLink eGPU";
-     the 7.1 changelog lists JetLink for "an iPhone or Mac over USB". Is the Jetson (USB link) supported on 7.1? -->
+BluePilot 7.1 and newer support Chestnut and every form of JetLink: the Jetson, iPhone and iPad, Apple silicon Macs
+and Linux PCs.
 
 ## What you get from a big model
 
 - **A much larger model.** comma says the first Chestnut-class model has 30 times more parameters and uses 100 times
   more computation than the current on-device model.
-  <!-- TODO: add BluePilot's own impressions of what the big model does better on Ford drives. -->
+- **Much smoother braking.** In our experience the biggest gain is in longitudinal control (speed and braking). A big
+  model plans further ahead and reacts sooner, so slowing for traffic and stopping feel far smoother and more natural,
+  closer to how a good driver brakes.
 - **The comma's own model is still the backup.** The small model drives until the big model is ready, and takes back
   over if the eGPU stops answering. You stay engaged; the car keeps steering on the small model.
 - **Nothing to choose while driving.** Once it's set up, the big model loads when the comma starts. The **Driving
@@ -51,14 +54,12 @@ chimes once and shows **Big Model Lost**. Keep your hands ready to take over, as
 weeks with a new setup.
 :::
 
-:::note[Big models read lanes narrower]
-On the same road a big model places the lane lines closer to the car than the small model does. In angle mode,
-lane centering does less as the lane reads narrower, so with a big model driving it does less on narrow lanes.
-Curvature mode isn't affected, and neither is angle mode while Blendful is on.
+:::note[Trucks and large SUVs: big models read lanes narrower]
+On taller vehicles, such as trucks and large SUVs, a big model places the lane lines closer to the car than the small
+model does. In angle mode, lane centering does less as the lane reads narrower, so with a big model driving it does
+less on narrow lanes. Curvature mode isn't affected, and neither is angle mode while Blendful is on. Cars and smaller
+SUVs don't appear to be affected. We're working on a fix.
 :::
-
-<!-- TODO: the note above is from the JetLink docs on the BluePilot dev branch (2026-12-16). Confirm it applies to the
-     release this article points readers to, and to Chestnut as well as JetLink. -->
 
 ## Option 1: comma Chestnut (official)
 
@@ -84,7 +85,10 @@ What you need:
 - A **comma four**. comma supports Chestnut on the comma four only, not the comma 3X.
 - The Chestnut ready-to-drive kit: **$899**.
 - Somewhere to put it. comma suggests the passenger footwell, or under the passenger seat if there's room. In a Ford,
-  the [BluePilot eGPU mount](#bluepilot-underseat-mounts) holds it under the passenger seat behind a protective grill.
+  the [BluePilot Chestnut mount](#bluepilot-underseat-mounts) (**$90**) holds it under the passenger seat behind a
+  protective grill.
+
+Total with the mount: **$989**.
 
 :::caution[Power]
 Chestnut runs from the car's 12 V socket. Check that the socket you use can carry it, and that it's powered when the
@@ -101,7 +105,13 @@ by Zeph Leggett that serves openpilot's big models to the comma over a USB 3 cab
 
 It costs about half as much as Chestnut, and works with the comma 3X as well as the comma four. The trade-off is setup:
 you install NVIDIA's JetPack system and then JetLink on the Jetson, which takes about an hour and needs another
-computer, a monitor and a keyboard the first time.
+computer, a monitor and a keyboard the first time, and you wire it into the car's fuse box.
+
+:::tip[Why many owners prefer the Jetson]
+The Jetson is a small, closed box built to run in machines, a much better fit for a car than Chestnut's bare desktop
+graphics card. It takes a little more work to set up, but many BluePilot owners think it's the better option for that
+reason.
+:::
 
 What you need:
 
@@ -109,16 +119,31 @@ What you need:
 |---|---|---|
 | Jetson Orin Nano Super Developer Kit (8 GB) | $399 | NVIDIA list price. It was $249 until NVIDIA raised it in July 2026; some pages still show the old price. |
 | Storage: 64 GB or larger microSD card, or an NVMe SSD | $15 to $60 | An NVMe SSD is faster to set up and boot. |
-| 12 V car plug to DC barrel cable | $10 to $20 | Plug **5.5 mm outer, 2.5 mm inner, center-positive**, rated **25 W or more**. |
+| Add-a-fuse (fuse tap) for the driver's side footwell fuse box | $8 to $15 | Must match the fuse type in that fuse box; your owner's manual shows it. Fit a **5 A** fuse in the tap's new circuit. |
+| 5.5 mm DC barrel plug pigtail | $5 to $12 | **5.5 mm outer, 2.5 mm inner**, wired **center-positive**: center to the add-a-fuse lead, sleeve to ground. |
 | USB 3 USB-A to USB-C data cable | $10 to $15 | Must be USB 3 and a data cable, not charge-only. |
 | Waveshare aluminum case for Jetson Orin (JETSON-ORIN-CASE-A) | about $12 to $25 | **Needed for the BluePilot mount.** About $12 from Waveshare, more on [Amazon](https://www.amazon.com/dp/B0CG38BS5S). |
-| BluePilot eGPU mount, Jetson version | TODO: price | See [below](#bluepilot-underseat-mounts). |
-| **Total** | **about $450 to $530, plus the mount** | |
+| BluePilot Jetson mount | $60 | See [below](#bluepilot-underseat-mounts). |
+| **Total** | **about $510 to $590** | |
 
 The Jetson needs its own power: the comma can't power it, and with JetLink on, the comma's USB-C port supplies no power
-at all. JetLink's guide recommends a 12 V socket that stays on with the ignition off, so the Jetson can sleep while
-parked (about 0.3 W) and wake with the comma. A socket that switches off with the car works too; the Jetson then boots
-each drive, and the big model is ready about 30 seconds after power-on.
+at all. We suggest wiring it to the fuse box in the driver's side footwell with an add-a-fuse and a 5.5 mm barrel plug:
+it's tidy, stays hidden, and keeps the 12 V sockets free. The supply must deliver at least 25 W (about 2 A at 12 V).
+
+Choose the fuse slot by how you want the Jetson to behave:
+
+- **A slot that stays powered with the ignition off** (recommended by JetLink): the Jetson sleeps while parked, using
+  about 0.3 W, and the comma wakes it. Pick **Always on** in the JetLink installer.
+- **A slot that switches off with the ignition:** the Jetson boots each drive, and the big model is ready about 30
+  seconds after power-on. Pick **Switched** in the installer.
+
+<!-- TODO: list known-good fuse slots for common Fords (F-150, Maverick, Bronco, Escape, Mach-E). -->
+
+:::caution[Fuse taps]
+Put the add-a-fuse in the slot the right way round (the original fuse stays in the tap), and ground the pigtail to a
+bare metal bolt. If you'd rather not touch the fuse box, a 12 V socket plug to 5.5 × 2.5 mm barrel cable rated 25 W or
+more works too.
+:::
 
 To set it up, follow [JetLink's Jetson guide](https://github.com/zoompilot/jetlink/blob/main/docs/jetson.md), then turn
 the link on in BluePilot (see [Turning on JetLink](#turning-on-jetlink)).
@@ -182,9 +207,13 @@ can serve JetLink or Chestnut, not both at once.
 
 ## BluePilot underseat mounts
 
-BluePilot makes an eGPU mount for Ford passenger seats, in two versions: one for **Chestnut**, with a protective grill
-over the GPU, and one for the **Jetson Orin Nano** in the Waveshare case listed above. Order either from the
+BluePilot makes an eGPU mount for Ford passenger seats, in two versions. Order either from the
 [Ford eGPU mount order page](https://bluepilot.dev/chestnut-mount-order-page/) in the BluePilot store.
+
+| Mount | Price | Holds |
+|---|---|---|
+| Chestnut mount | $90 | Chestnut, ready-to-drive kit or the dock-only (DIY) kit with your own GPU. The protective grill is oversized to cover most GPUs. |
+| Jetson mount | $60 | Jetson Orin Nano Super in the Waveshare aluminum case (JETSON-ORIN-CASE-A) listed above. |
 
 - It **snaps in under the passenger seat** and fits most Ford passenger seats: clips go into three square holes in the
   seat pan.
@@ -192,9 +221,6 @@ over the GPU, and one for the **Jetson Orin Nano** in the Waveshare case listed 
   in cars and smaller SUVs. The seat still slides forward and back. Trucks have more room under the seat.
 - Lead time is up to one week. Outside the US, ask on the [BluePilot Discord](https://discord.gg/NvPz2SZdR) before you
   order.
-
-<!-- TODO: mount prices (Chestnut version, Jetson version), and whether the Chestnut version fits the ready-to-drive
-     kit's RX 9060 as shipped. The order page's form (Fluent Forms #14) wasn't in the WordPress export. -->
 
 :::caution[Check your seat first]
 We haven't been able to inspect every year of every model. Before you order, look under your passenger seat and check
@@ -209,9 +235,11 @@ that all three square holes are there.
 
 ## Which one should I get?
 
-- **You want it to just work, and you have a comma four:** Chestnut ready to drive, with the BluePilot mount.
-- **You have a comma 3X, or want to spend less, and don't mind an hour of setup:** the Jetson Orin Nano Super, with
-  the BluePilot mount.
+- **The best fit for most car installs:** the Jetson Orin Nano Super, with the BluePilot Jetson mount. It's small and
+  enclosed, works with the comma 3X and comma four, and costs about $510 to $590 all in. It takes an hour of setup and
+  some fuse-box wiring.
+- **You want the official comma option, and you have a comma four:** Chestnut ready to drive, with the BluePilot
+  Chestnut mount, $989. It plugs in with no setup.
 - **You already own an iPhone 15 Pro or newer Pro, or a USB-C iPad Air, Pro or mini:** try JetLink on it first. It costs
   little, and shows you what a big model does on your roads before you spend more.
 
