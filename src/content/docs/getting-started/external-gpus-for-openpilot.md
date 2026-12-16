@@ -4,7 +4,7 @@ description: What an external GPU adds to BluePilot, the three ways to get one i
 sidebar:
   label: External GPUs (eGPUs)
   order: 8
-draft: true
+draft: false
 ---
 
 <!--
