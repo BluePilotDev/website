@@ -123,7 +123,10 @@ What you need:
 | [5.5 mm DC power pigtail](https://www.amazon.com/dp/B0B6HSJRVH) | $5 to $12 | **5.5 mm outer, 2.5 mm inner**, wired **center-positive**: center to the add-a-fuse lead, sleeve to ground. |
 | 16 AWG wire, long enough to reach from the fuse box to under the passenger seat | $8 to $15 | Plus crimp butt connectors to join it to the fuse tap and the pigtail. |
 | [USB 3 USB-A to USB-C data cable, about 16 ft](https://www.amazon.com/dp/B0FH95ZPH9) | $15 to $25 | Long enough to run from the comma, around the headliner and door pillar, to under the seat. Must be USB 3 and a data cable, not charge-only. |
-| [90° USB-C adapter, USB 3](https://www.amazon.com/dp/B0D47TSTV9) | $5 to $12 | Goes on the comma's USB-C port, so the cable turns along the windshield and clears the mount. |
+| [90° USB 3 adapter](https://www.amazon.com/dp/B0D47TSTV9) | $5 to $12 | Goes on the Jetson end, under the seat, so the cable turns tight against the Jetson and stays clear of the power seat's moving parts. |
+
+<!-- TODO: confirm the 90° adapter's connector. The Jetson's host ports are USB-A (JetLink connects from a USB-A port),
+     so the adapter at the Jetson end should be a USB-A right-angle adapter, or the cable's ends differ from the listing. -->
 | Waveshare aluminum case for Jetson Orin (JETSON-ORIN-CASE-A) | about $12 to $25 | **Needed for the BluePilot mount.** About $12 from Waveshare, more on [Amazon](https://www.amazon.com/dp/B0CG38BS5S). |
 | BluePilot Jetson mount | $60 | See [below](#bluepilot-underseat-mounts). |
 | **Total** | **about $530 to $620** | |
@@ -154,10 +157,11 @@ first (see below), then fit it in the car. Plan on an hour or two for the wiring
 
 1. **Fit the mount and the Jetson.** Clip the [BluePilot Jetson mount](#bluepilot-underseat-mounts) into the three
    square holes under the passenger seat, and fit the Jetson in its Waveshare case to the mount.
-2. **Run the USB cable.** Fit the 90° adapter to the comma's USB-C port and plug in the USB-C end of the cable. Tuck the
-   cable up into the rearview mirror cover, along under the headliner to the passenger side, then down the passenger
+2. **Run the USB cable.** Plug the USB-C end of the cable into the comma's USB-C port. Tuck the cable up into the
+   rearview mirror cover, along under the headliner to the passenger side, then down the passenger
    door pillar trim, through the kick panel and under the door sill trim. Fish it under the carpet to an existing
-   opening below the seat, and plug the USB-A end into the Jetson.
+   opening below the seat. Fit the 90° adapter to the Jetson and plug the cable into it, so the cable runs flat
+   against the Jetson and clear of the seat's motors and rails as the seat moves.
 3. **Tap the fuse box.** Pull the fuse from the slot you've chosen (see the slot choice above), put it in the add-a-fuse's
    lower slot, put a 5 A Micro2 fuse in the upper slot, and push the add-a-fuse into the fuse box.
 4. **Run the power wire.** Join the 16 AWG wire to the add-a-fuse lead, and run it from the kick panel, under the door
