@@ -24,7 +24,7 @@ There are three ways to do this with BluePilot today:
 |---|---|---|---|
 | Made by | comma (official) | NVIDIA hardware, JetLink software | Apple hardware, JetLink software |
 | comma device | comma four only | comma four or comma 3X | comma four or comma 3X |
-| Rough cost, with the BluePilot mount | $989 (ready-to-drive kit $899, mount $90) | about $510 to $590 | about $0 to $130 if you already own a suitable device |
+| Rough cost, with the BluePilot mount | $989 (ready-to-drive kit $899, mount $90) | about $530 to $620 | about $0 to $130 if you already own a suitable device |
 | Setup | Plug in | About an hour, needs a monitor and keyboard once, plus fuse-box wiring | Install an app, plug in |
 | Status | Official comma product | Experimental | Experimental |
 | BluePilot release | 7.1 and newer | 7.1 and newer | 7.1 and newer |
@@ -119,12 +119,14 @@ What you need:
 |---|---|---|
 | Jetson Orin Nano Super Developer Kit (8 GB) | $399 | NVIDIA list price. It was $249 until NVIDIA raised it in July 2026; some pages still show the old price. |
 | Storage: 64 GB or larger microSD card, or an NVMe SSD | $15 to $60 | An NVMe SSD is faster to set up and boot. |
-| Add-a-fuse (fuse tap) for the driver's side footwell fuse box | $8 to $15 | Must match the fuse type in that fuse box; your owner's manual shows it. Fit a **5 A** fuse in the tap's new circuit. |
-| 5.5 mm DC barrel plug pigtail | $5 to $12 | **5.5 mm outer, 2.5 mm inner**, wired **center-positive**: center to the add-a-fuse lead, sleeve to ground. |
-| USB 3 USB-A to USB-C data cable | $10 to $15 | Must be USB 3 and a data cable, not charge-only. |
+| [Nilight Micro2 add-a-fuse (fuse tap), 10-pack](https://www.amazon.com/dp/B08G1KPX7W) | $8 to $15 | For **Micro2** fuse slots, with 16 AWG leads. It comes with 20 A fuses: **fit a 5 A Micro2 fuse** in the new circuit instead. Check that your fuse box takes Micro2 fuses before buying. |
+| [5.5 mm DC power pigtail](https://www.amazon.com/dp/B0B6HSJRVH) | $5 to $12 | **5.5 mm outer, 2.5 mm inner**, wired **center-positive**: center to the add-a-fuse lead, sleeve to ground. |
+| 16 AWG wire, long enough to reach from the fuse box to under the passenger seat | $8 to $15 | Plus crimp butt connectors to join it to the fuse tap and the pigtail. |
+| [USB 3 USB-A to USB-C data cable, about 16 ft](https://www.amazon.com/dp/B0FH95ZPH9) | $15 to $25 | Long enough to run from the comma, around the headliner and door pillar, to under the seat. Must be USB 3 and a data cable, not charge-only. |
+| [90° USB-C adapter, USB 3](https://www.amazon.com/dp/B0D47TSTV9) | $5 to $12 | Goes on the comma's USB-C port, so the cable turns along the windshield and clears the mount. |
 | Waveshare aluminum case for Jetson Orin (JETSON-ORIN-CASE-A) | about $12 to $25 | **Needed for the BluePilot mount.** About $12 from Waveshare, more on [Amazon](https://www.amazon.com/dp/B0CG38BS5S). |
 | BluePilot Jetson mount | $60 | See [below](#bluepilot-underseat-mounts). |
-| **Total** | **about $510 to $590** | |
+| **Total** | **about $530 to $620** | |
 
 The Jetson needs its own power: the comma can't power it, and with JetLink on, the comma's USB-C port supplies no power
 at all. We suggest wiring it to the fuse box in the driver's side footwell with an add-a-fuse and a 5.5 mm barrel plug:
@@ -145,8 +147,38 @@ bare metal bolt. If you'd rather not touch the fuse box, a 12 V socket plug to 5
 more works too.
 :::
 
-To set it up, follow [JetLink's Jetson guide](https://github.com/zoompilot/jetlink/blob/main/docs/jetson.md), then turn
-the link on in BluePilot (see [Turning on JetLink](#turning-on-jetlink)).
+### Installing the Jetson in your Ford
+
+comma doesn't document JetLink, so this is how BluePilot owners install it. Set up the Jetson's software on the bench
+first (see below), then fit it in the car. Plan on an hour or two for the wiring and trim work.
+
+1. **Fit the mount and the Jetson.** Clip the [BluePilot Jetson mount](#bluepilot-underseat-mounts) into the three
+   square holes under the passenger seat, and fit the Jetson in its Waveshare case to the mount.
+2. **Run the USB cable.** Fit the 90° adapter to the comma's USB-C port and plug in the USB-C end of the cable. Tuck the
+   cable up into the rearview mirror cover, along under the headliner to the passenger side, then down the passenger
+   door pillar trim, through the kick panel and under the door sill trim. Fish it under the carpet to an existing
+   opening below the seat, and plug the USB-A end into the Jetson.
+3. **Tap the fuse box.** Pull the fuse from the slot you've chosen (see the slot choice above), put it in the add-a-fuse's
+   lower slot, put a 5 A Micro2 fuse in the upper slot, and push the add-a-fuse into the fuse box.
+4. **Run the power wire.** Join the 16 AWG wire to the add-a-fuse lead, and run it from the kick panel, under the door
+   sill trim, to the same opening in the carpet as the USB cable.
+5. **Connect the pigtail.** Join the power wire to the pigtail's center-positive lead. Ground the pigtail's negative
+   lead under the bolt where the seat frame bolts to the floor pan. Plug the barrel into the Jetson.
+6. **Check it.** Start the car: the Jetson powers up, and once JetLink is set up the comma's **JetLink Status** moves
+   from *Connecting* to *Ready*. Tidy the cables so nothing is pinched by the seat rails, then refit the trim.
+
+<!-- TODO: confirm the power-wire route. The fuse box is in the driver's side footwell, but the USB cable comes down
+     the passenger side: does the power wire cross under the dash to the passenger kick panel, or run along the driver's
+     sill and under the carpet to the passenger seat? -->
+
+:::danger[Side curtain airbags]
+Many Fords have a curtain airbag behind the headliner and the door pillar trim. Route the USB cable behind the airbag
+and clip it along the existing wiring, never across the front of the airbag or where it would be trapped by the trim,
+so the airbag can still deploy.
+:::
+
+To set up the Jetson's software, follow [JetLink's Jetson guide](https://github.com/zoompilot/jetlink/blob/main/docs/jetson.md),
+then turn the link on in BluePilot (see [Turning on JetLink](#turning-on-jetlink)).
 
 ## Option 3: iPhone or iPad with JetLink
 
@@ -236,7 +268,7 @@ that all three square holes are there.
 ## Which one should I get?
 
 - **The best fit for most car installs:** the Jetson Orin Nano Super, with the BluePilot Jetson mount. It's small and
-  enclosed, works with the comma 3X and comma four, and costs about $510 to $590 all in. It takes an hour of setup and
+  enclosed, works with the comma 3X and comma four, and costs about $530 to $620 all in. It takes an hour of setup and
   some fuse-box wiring.
 - **You want the official comma option, and you have a comma four:** Chestnut ready to drive, with the BluePilot
   Chestnut mount, $989. It plugs in with no setup.
