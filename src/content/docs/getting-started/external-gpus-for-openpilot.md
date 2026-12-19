@@ -25,7 +25,7 @@ There are three ways to do this with BluePilot today:
 | Made by | comma (official) | NVIDIA hardware, JetLink software | Apple hardware, JetLink software |
 | comma device | comma four only | comma four or comma 3X | comma four or comma 3X |
 | Rough cost, with the BluePilot mount | $989 (ready-to-drive kit $899, mount $90) | about $530 to $620 | about $0 to $130 if you already own a suitable device |
-| Setup | Plug in | About an hour, needs a monitor and keyboard once, plus fuse-box wiring | Install an app, plug in |
+| Setup | Plug in | About an hour, needs a DisplayPort monitor (or an HDMI TV with an adapter) and keyboard once, plus fuse-box wiring | Install an app, plug in |
 | Status | Official comma product | Experimental | Experimental |
 | BluePilot release | 7.1 and newer | 7.1 and newer | 7.1 and newer |
 | BluePilot mount | Yes, $90, with protective grill | Yes, $60, needs a specific case | No, use a phone mount |
@@ -107,6 +107,10 @@ It costs about half as much as Chestnut, and works with the comma 3X as well as 
 you install NVIDIA's JetPack system and then JetLink on the Jetson, which takes about an hour and needs another
 computer, a monitor and a keyboard the first time, and you wire it into the car's fuse box.
 
+**The Jetson's setup needs a screen it can drive: either a monitor with a DisplayPort input, or a DisplayPort to HDMI
+adapter cable and a TV.** The Jetson has a DisplayPort output and no HDMI port, so an HDMI-only monitor or TV won't work
+without the adapter.
+
 :::tip[Why many owners prefer the Jetson]
 The Jetson is a small, closed box built to run in machines, a much better fit for a car than Chestnut's bare desktop
 graphics card. It takes a little more work to set up, but many BluePilot owners think it's the better option for that
@@ -127,6 +131,7 @@ What you need:
 
 <!-- TODO: confirm the 90° adapter's connector. The Jetson's host ports are USB-A (JetLink connects from a USB-A port),
      so the adapter at the Jetson end should be a USB-A right-angle adapter, or the cable's ends differ from the listing. -->
+| [DisplayPort to HDMI adapter cable](https://www.amazon.com/dp/B0D83R11CZ) (only if you don't have a DisplayPort monitor) | $10 to $20 | For the one-time setup on an HDMI TV or monitor. It must be **DisplayPort to HDMI**: these cables only work in one direction. Not included in the total. |
 | Waveshare aluminum case for Jetson Orin (JETSON-ORIN-CASE-A) | about $12 to $25 | **Needed for the BluePilot mount.** About $12 from Waveshare, more on [Amazon](https://www.amazon.com/dp/B0CG38BS5S). |
 | BluePilot Jetson mount | $60 | See [below](#bluepilot-underseat-mounts). |
 | **Total** | **about $530 to $620** | |
