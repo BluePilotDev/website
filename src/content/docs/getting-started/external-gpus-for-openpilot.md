@@ -132,7 +132,7 @@ What you need:
 <!-- TODO: confirm the 90° adapter's connector. The Jetson's host ports are USB-A (JetLink connects from a USB-A port),
      so the adapter at the Jetson end should be a USB-A right-angle adapter, or the cable's ends differ from the listing. -->
 | [DisplayPort to HDMI adapter cable](https://www.amazon.com/dp/B0D83R11CZ) (only if you don't have a DisplayPort monitor) | $10 to $20 | For the one-time setup on an HDMI TV or monitor. It must be **DisplayPort to HDMI**: these cables only work in one direction. Not included in the total. |
-| Waveshare aluminum case for Jetson Orin (JETSON-ORIN-CASE-A) | about $12 to $25 | **Needed for the BluePilot mount.** About $12 from Waveshare, more on [Amazon](https://www.amazon.com/dp/B0CG38BS5S). |
+| Waveshare aluminum case for Jetson Orin (JETSON-ORIN-CASE-A) | about $12 to $25 | **Needed for the BluePilot mount.** About $12 from Waveshare, more on [Amazon](https://www.amazon.com/dp/B0CG38BS5S). Watch the [case installation video](https://www.amazon.com/vdp/06bd04dffc8947c9ad5f164f6a24c386) before you assemble it. |
 | BluePilot Jetson mount | $60 | See [below](#bluepilot-underseat-mounts). |
 | **Total** | **about $530 to $620** | |
 
@@ -161,7 +161,16 @@ comma doesn't document JetLink, so this is how BluePilot owners install it. Set 
 first (see below), then fit it in the car. Plan on an hour or two for the wiring and trim work.
 
 1. **Fit the mount and the Jetson.** Clip the [BluePilot Jetson mount](#bluepilot-underseat-mounts) into the three
-   square holes under the passenger seat, and fit the Jetson in its Waveshare case to the mount.
+   square holes under the passenger seat, and fit the Jetson in its Waveshare case to the mount. Waveshare's
+   [case installation video](https://www.amazon.com/vdp/06bd04dffc8947c9ad5f164f6a24c386) shows how the case goes together.
+
+   :::caution[Leave the case's jumper out]
+   When you assemble the Waveshare case, **don't install the jumper.** Left out, it keeps the Jetson from powering on
+   by itself.
+   :::
+
+   <!-- TODO: confirm with the power setups above. JetLink's "Switched" setup relies on the Jetson booting by itself
+        when power returns; check that leaving the jumper out doesn't stop that. -->
 2. **Run the USB cable.** Plug the USB-C end of the cable into the comma's USB-C port. Tuck the cable up into the
    rearview mirror cover, along under the headliner to the passenger side, then down the passenger
    door pillar trim, through the kick panel and under the door sill trim. Fish it under the carpet to an existing
