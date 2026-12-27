@@ -59,8 +59,8 @@ went on to get BluePilot 7.1 released.
 Starting with BluePilot 7.1, the project was rebuilt around three ideas:
 
 - **Syncing every day instead of once per release.** There is now one line of development, and sunnypilot's changes
-  flow into it daily. The catching up is already done when it is time for a release, so a new release starts out days
-  behind sunnypilot. Once it is out, it still stays as it is.
+  flow into it daily. The catching up is already done when it is time for a release, so a new release starts out
+  current with sunnypilot's development. Once it is out, it still stays as it is.
 - **Tests on every change.** Nothing goes in, from a person or from a sync, until the same set of automated checks
   passes. The rule applies to the maintainers too.
 - **BluePilot's code in its own files.** The Ford steering control became a separate library that BluePilot and
@@ -108,7 +108,8 @@ not meant for daily driving, and it can change under you at any time.
 
 A release, such as BluePilot 7.1, is a version of that code that people have driven and checked on real Fords before
 it is offered to everyone. So a release is always a little older than the development code. What has changed is how
-much older: each new release now starts from code that is days behind sunnypilot.
+much older: each new release now starts from code that is current with sunnypilot's development, and in some cases it
+may be ahead of sunnypilot's own latest release.
 
 <!-- TODO: confirm the planned timing of BluePilot 8.0 before publishing, and say here which sunnypilot version it will carry. -->
 
