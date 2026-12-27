@@ -9,7 +9,7 @@ BluePilot used to run a long way behind sunnypilot. That is no longer true. Blue
 sunnypilot's changes within about a day, automatically. If you moved to a custom fork to get newer sunnypilot features
 on your Ford, this page explains why you may not need it anymore.
 
-## Where BluePilot's code comes from
+## A little history
 
 Three projects build on each other:
 
@@ -19,24 +19,46 @@ Three projects build on each other:
 3. **BluePilot** starts from sunnypilot and adds what Ford vehicles need: BluePilot's own steering control, the Ford
    speed control extras, the BluePilot screens and more.
 
-So when comma or sunnypilot ships something new, it has to travel down that chain before it reaches BluePilot. "Syncing"
-is the name for bringing those changes in.
+So anything new from comma or sunnypilot has to travel down that chain before it reaches a Ford running BluePilot.
+"Syncing" is the name for bringing those changes in.
 
-## What used to make it slow
+### The problem
 
-In older versions, BluePilot's Ford changes were written directly into sunnypilot's files. Every time sunnypilot
-changed one of those files, a person had to sort out the two sets of edits by hand, line by line. With thousands of
-upstream changes a year, that work piled up, and BluePilot fell behind.
+From bp-1.0 through bp-7.0, every BluePilot release was its own branch, built on sunnypilot as it was on the day of
+that release. (The [version history](/blog/bluepilot-version-history/) walks through each one.) After that day the
+branch stood still while comma and sunnypilot kept moving.
+
+Catching up was slow because BluePilot's Ford changes were written directly into sunnypilot's files. Every time
+sunnypilot changed one of those files, a person had to sort out the two sets of edits by hand, line by line. With
+thousands of upstream changes a year, that became a large job that was done once per release.
+
+### What that meant for releases
+
+- A new driving model, a new comma device or a fix from sunnypilot reached BluePilot users only with the next
+  BluePilot release.
+- Each release was a big jump: months of upstream changes and months of BluePilot changes arriving together. A big
+  jump is harder to test, and when something drove worse it was harder to tell which change caused it.
+- People who needed newer code did not wait. Some moved to bp-sp, the plain sunnypilot build with BluePilot's steering
+  control, which was created for exactly that reason. Others built custom forks.
+
+### What changed
+
+Starting with BluePilot 7.1, the project was rebuilt around three ideas:
+
+- **Syncing every day instead of once per release.** There is now one line of development, and sunnypilot's changes
+  flow into it daily. A release is a checked point on that line, not a separate copy that stands still.
+- **Tests on every change.** Nothing goes in, from a person or from a sync, until the same set of automated checks
+  passes. The rule applies to the maintainers too.
+- **BluePilot's code in its own files.** The Ford steering control became a separate library that BluePilot and bp-sp
+  both use, and the rest of BluePilot's additions moved into their own folders, so most sunnypilot changes no longer
+  collide with them.
+
+The result is speed: a sunnypilot change that used to wait for the next release now arrives in about a day.
 
 ## How it works now
 
-Two things changed.
-
-**BluePilot's code lives in its own files.** The Ford steering control is a separate library, and the rest of
-BluePilot's additions sit in their own folders. Where BluePilot has to touch one of sunnypilot's files, the edit is
-small, marked, and kept on a list. Most sunnypilot changes no longer collide with BluePilot's.
-
-**A robot does the syncing.** Every day, an automated job:
+Where BluePilot still has to touch one of sunnypilot's files, the edit is small, marked, and kept on a list. That list
+is what lets a robot do the syncing. Every day, an automated job:
 
 1. Checks sunnypilot for new changes.
 2. Combines them with BluePilot's code.
