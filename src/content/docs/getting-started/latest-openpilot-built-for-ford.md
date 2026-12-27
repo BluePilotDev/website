@@ -64,8 +64,8 @@ Starting with BluePilot 7.1, the project was rebuilt around three ideas:
 - **Tests on every change.** Nothing goes in, from a person or from a sync, until the same set of automated checks
   passes. The rule applies to the maintainers too.
 - **BluePilot's code in its own files.** The Ford steering control became a separate library that BluePilot and
-  bp-sunnypilot   both use, and the rest of BluePilot's additions moved into their own folders, so most sunnypilot changes no longer
-  collide with them.
+  bp-sunnypilot both use, and the rest of BluePilot's additions moved into their own folders, so most sunnypilot
+  changes no longer collide with them.
 
 The result is speed: a sunnypilot change now reaches BluePilot's development code in about a day, and releases can
 come more often because the catching up no longer has to be done first.
