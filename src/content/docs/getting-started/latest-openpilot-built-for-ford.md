@@ -43,14 +43,14 @@ the time the work was finished there was more to catch up on. In the end it mean
   jump is harder to test, and when something drove worse it was harder to tell which change caused it.
 - People who needed newer code did not wait. They built custom forks, or borrowed someone else's.
 
-### Where bp-sp came from
+### Where bp-sunnypilot came from
 
-bp-sp is a separate story, and it shows the same problem from another side. After BluePilot 7.0, comma started
+bp-sunnypilot is a separate story, and it shows the same problem from another side. After BluePilot 7.0, comma started
 shipping devices with a newer AGNOS, the operating system the device runs. BluePilot 7.0 could not install on those
 devices: it needed the older AGNOS, the device could not go back to it automatically, and the install simply failed.
 New owners had no way to get started.
 
-The answer was bp-sp: current sunnypilot with BluePilot's steering control built in. It gave new owners something they
+The answer was bp-sunnypilot: sunnypilot with BluePilot's steering control built in. It gave new owners something they
 could install right away and a good Ford experience on their comma, while the work on syncing, testing and updates
 went on to get BluePilot 7.1 released.
 
@@ -63,8 +63,8 @@ Starting with BluePilot 7.1, the project was rebuilt around three ideas:
   behind sunnypilot. Once it is out, it still stays as it is.
 - **Tests on every change.** Nothing goes in, from a person or from a sync, until the same set of automated checks
   passes. The rule applies to the maintainers too.
-- **BluePilot's code in its own files.** The Ford steering control became a separate library that BluePilot and bp-sp
-  both use, and the rest of BluePilot's additions moved into their own folders, so most sunnypilot changes no longer
+- **BluePilot's code in its own files.** The Ford steering control became a separate library that BluePilot and
+  bp-sunnypilot   both use, and the rest of BluePilot's additions moved into their own folders, so most sunnypilot changes no longer
   collide with them.
 
 The result is speed: a sunnypilot change now reaches BluePilot's development code in about a day, and releases can
@@ -126,6 +126,7 @@ If your fork exists for a feature that BluePilot does not have, tell the team ab
 [Discord](https://discord.gg/z8KAQ4qrkW). It may be worth bringing in.
 
 :::note[Just want sunnypilot on a Ford?]
-There is also a plain build: sunnypilot with only BluePilot's steering control added, and nothing else. It follows
-sunnypilot the same way. Install URL: `bit.ly/bp-sp`
+There is also a plain build, bp-sunnypilot: sunnypilot with only BluePilot's steering control added, and nothing else.
+It is updated every day from sunnypilot's development code, not from sunnypilot's releases, so it changes often.
+Install URL: `bit.ly/bp-sp`
 :::
