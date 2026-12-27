@@ -67,8 +67,12 @@ Starting with BluePilot 7.1, the project was rebuilt around three ideas:
   bp-sunnypilot both use, and the rest of BluePilot's additions moved into their own folders, so most sunnypilot
   changes no longer collide with them.
 
-The result is speed: a sunnypilot change now reaches BluePilot's development code in about a day, and releases can
-come more often because the catching up no longer has to be done first.
+The result is safety and speed.
+
+- **Safety:** changes now arrive in small daily steps, and every step is tested before it goes in. When something
+  drives worse, there are far fewer changes to look through to find the cause.
+- **Speed:** a sunnypilot change now reaches BluePilot's development code in about a day, and releases can come more
+  often because the catching up no longer has to be done first.
 
 ## How it works now
 
