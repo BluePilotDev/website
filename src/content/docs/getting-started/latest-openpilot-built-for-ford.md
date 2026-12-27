@@ -41,8 +41,18 @@ the time the work was finished there was more to catch up on. In the end it mean
   BluePilot release.
 - Each release was a big jump: months of upstream changes and months of BluePilot changes arriving together. A big
   jump is harder to test, and when something drove worse it was harder to tell which change caused it.
-- People who needed newer code did not wait. Some moved to bp-sp, the plain sunnypilot build with BluePilot's steering
-  control, which was created for exactly that reason. Others built custom forks.
+- People who needed newer code did not wait. They built custom forks, or borrowed someone else's.
+
+### Where bp-sp came from
+
+bp-sp is a separate story, and it shows the same problem from another side. After BluePilot 7.0, comma started
+shipping devices with a newer AGNOS, the operating system the device runs. BluePilot 7.0 could not install on those
+devices: it needed the older AGNOS, the device could not go back to it automatically, and the install simply failed.
+New owners had no way to get started.
+
+The answer was bp-sp: current sunnypilot with BluePilot's steering control built in. It gave new owners something they
+could install right away and a good Ford experience on their comma, while the work on syncing, testing and updates
+went on to get BluePilot 7.1 released.
 
 ### What changed
 
