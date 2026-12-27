@@ -24,13 +24,15 @@ So anything new from comma or sunnypilot has to travel down that chain before it
 
 ### The problem
 
-From bp-1.0 through bp-7.0, every BluePilot release was its own branch, built on sunnypilot as it was on the day of
-that release. (The [version history](/blog/bluepilot-version-history/) walks through each one.) After that day the
-branch stood still while comma and sunnypilot kept moving.
+A released version does not take in new sunnypilot or openpilot changes. That was true for bp-1.0 and it is still
+true today: once a release is out, it stays as it is, and newer upstream code comes with the next release. (The
+[version history](/blog/bluepilot-version-history/) walks through each one.)
 
-Catching up was slow because BluePilot's Ford changes were written directly into sunnypilot's files. Every time
-sunnypilot changed one of those files, a person had to sort out the two sets of edits by hand, line by line. With
-thousands of upstream changes a year, that became a large job that was done once per release.
+The problem was the work between releases. From bp-1.0 through bp-7.0, each new release meant catching up with
+everything comma and sunnypilot had done since the last one, in one go. That was slow because BluePilot's Ford changes
+were written directly into sunnypilot's files. Every time sunnypilot changed one of those files, a person had to sort
+out the two sets of edits by hand, line by line. With thousands of upstream changes a year, that became a large job
+that was done once per release.
 
 ### What that meant for releases
 
@@ -46,14 +48,16 @@ thousands of upstream changes a year, that became a large job that was done once
 Starting with BluePilot 7.1, the project was rebuilt around three ideas:
 
 - **Syncing every day instead of once per release.** There is now one line of development, and sunnypilot's changes
-  flow into it daily. A release is a checked point on that line, not a separate copy that stands still.
+  flow into it daily. The catching up is already done when it is time for a release, so a new release starts out days
+  behind sunnypilot. Once it is out, it still stays as it is.
 - **Tests on every change.** Nothing goes in, from a person or from a sync, until the same set of automated checks
   passes. The rule applies to the maintainers too.
 - **BluePilot's code in its own files.** The Ford steering control became a separate library that BluePilot and bp-sp
   both use, and the rest of BluePilot's additions moved into their own folders, so most sunnypilot changes no longer
   collide with them.
 
-The result is speed: a sunnypilot change that used to wait for the next release now arrives in about a day.
+The result is speed: a sunnypilot change now reaches BluePilot's development code in about a day, and releases can
+come more often because the catching up no longer has to be done first.
 
 ## How it works now
 
