@@ -77,7 +77,7 @@ The result is safety and speed.
 ## How it works now
 
 Where BluePilot still has to touch one of sunnypilot's files, the edit is small, marked, and kept on a list. That list
-is what lets a robot do the syncing. Every day, an automated job:
+is what lets GitHub do the syncing. Every day, an automated job:
 
 1. Checks sunnypilot for new changes.
 2. Combines them with BluePilot's code.
