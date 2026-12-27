@@ -1,8 +1,7 @@
 ---
-title: How BluePilot keeps up with sunnypilot
-description: BluePilot now takes in sunnypilot's changes every day, automatically. Here is how that works, what still takes time, and what it means if you run a custom fork.
+title: Latest openpilot, built for Ford
+description: You don't need a custom fork anymore. BluePilot now takes in sunnypilot's changes every day, automatically. Here is how that works and what still takes time.
 sidebar:
-  label: Keeping up with sunnypilot
   order: 9
 ---
 
