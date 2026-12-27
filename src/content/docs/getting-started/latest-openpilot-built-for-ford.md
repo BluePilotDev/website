@@ -95,9 +95,22 @@ the new code before the sync goes in.
 
 In the second half of December 2026, sunnypilot's changes were brought into BluePilot's development code on most days.
 
-One example: sunnypilot published its v2026.003.000 release on the morning of December 27, 2026. Those changes were in
-BluePilot's development code the same day, about 13 hours later. One file needed a maintainer; the job handled the
-rest.
+Two examples.
+
+**The development code.** sunnypilot published its v2026.003.000 release on the morning of December 27, 2026. Those
+changes were in BluePilot's development code the same day, about 13 hours later. One file needed a maintainer; the job
+handled the rest.
+
+**A release.** BluePilot 7.1.0 came out on November 29, 2026, built on sunnypilot's development code from four days
+earlier. sunnypilot's own latest release that day was v2026.002.003, one of a series of small fix releases on code
+from June 2026. sunnypilot released the newer code as v2026.003.000 on December 27. So BluePilot 7.1 gave Ford owners
+the code behind sunnypilot 2026.003.000 four weeks before sunnypilot's release did.
+
+| On November 29, 2026 | sunnypilot's latest release | BluePilot 7.1.0 |
+|---|---|---|
+| sunnypilot version in the code | 2026.002.003 | 2026.003.000, still in development |
+| openpilot version | 0.11.2 | 0.11.3 |
+| sunnypilot development included up to | June 2026, plus small fixes | November 25, 2026 |
 
 ## Development code is not a release
 
