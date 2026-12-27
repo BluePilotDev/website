@@ -32,7 +32,8 @@ The problem was the work between releases. From bp-1.0 through bp-7.0, each new 
 everything comma and sunnypilot had done since the last one, in one go. That was slow because BluePilot's Ford changes
 were written directly into sunnypilot's files. Every time sunnypilot changed one of those files, a person had to sort
 out the two sets of edits by hand, line by line. With thousands of upstream changes a year, that became a large job
-that was done once per release.
+that was done once per release. It took weeks to sort out, and comma and sunnypilot kept moving the whole time, so by
+the time the work was finished there was more to catch up on. In the end it meant slower releases.
 
 ### What that meant for releases
 
