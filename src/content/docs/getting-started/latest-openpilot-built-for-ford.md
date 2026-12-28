@@ -19,7 +19,7 @@ Three projects build on each other:
 3. **BluePilot** starts from sunnypilot and adds what Ford vehicles need: BluePilot's own steering control, the Ford
    speed control extras, the BluePilot screens and more.
 
-So anything new from comma or sunnypilot has to travel down that chain before it reaches a Ford running BluePilot.
+So anything new from comma or sunnypilot has to travel down that development chain before reaching BluePilot.
 "Syncing" is the name for bringing those changes in.
 
 ### The problem
