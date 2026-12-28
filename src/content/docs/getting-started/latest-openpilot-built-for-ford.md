@@ -112,8 +112,8 @@ the code behind sunnypilot 2026.003.000 four weeks before sunnypilot's release d
 
 This is the part that still takes time, on purpose.
 
-The daily syncs go into BluePilot's development branch, `bp-dev`. That branch is where work in progress lands. It is
-not meant for daily driving, and it can change under you at any time.
+The daily syncs go into BluePilot's development branch. That branch is where work in progress lands. It is not meant
+for daily driving.
 
 A release, such as BluePilot 7.1, is a version of that code that people have driven and checked on real Fords before
 it is offered to everyone. So a release is always a little older than the development code. What has changed is how
