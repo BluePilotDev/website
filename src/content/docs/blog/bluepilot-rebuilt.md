@@ -1,9 +1,11 @@
 ---
 title: "BluePilot Rebuilt: Current, Tested, Built for Your Ford"
 description: BluePilot changed how it is built, tested and released, so that falling behind openpilot and sunnypilot is no longer part of the process. Here is what changed and why it matters for your Ford.
-sidebar:
-  label: BluePilot Rebuilt
-  order: 9
+date: 2026-12-27T12:00:00Z
+authors: nitrobass24
+tags:
+  - News
+excerpt: Between BluePilot 7.0 and 7.1 we rebuilt how BluePilot is developed, tested and released. BluePilot now takes in sunnypilot's development every day, every change passes the same automated checks, and the Ford code lives in its own place. Here is what changed and what it means for your Ford.
 ---
 
 BluePilot is openpilot for Ford vehicles. It builds on comma's openpilot and on sunnypilot, and adds what a Ford needs:
