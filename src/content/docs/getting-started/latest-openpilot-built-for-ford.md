@@ -120,8 +120,6 @@ it is offered to everyone. So a release is always a little older than the develo
 much older: each new release now starts from code that is current with sunnypilot's development, and in some cases it
 may be ahead of sunnypilot's own latest release.
 
-<!-- TODO: confirm the planned timing of BluePilot 8.0 before publishing, and say here which sunnypilot version it will carry. -->
-
 To choose what to install, see [Which version should I install?](/getting-started/which-version-of-bluepilot-should-i-install/).
 
 ## If you run a custom fork
