@@ -35,13 +35,9 @@ out the two sets of edits by hand, line by line. With thousands of upstream chan
 that was done once per release. It took weeks to sort out, and comma and sunnypilot kept moving the whole time, so by
 the time the work was finished BluePilot was already several weeks behind again. In the end it meant slower releases.
 
-### What that meant for releases
-
-- A new driving model, a new comma device or a fix from sunnypilot reached BluePilot users only with the next
-  BluePilot release.
-- Each release was a big jump: months of upstream changes and months of BluePilot changes arriving together. A big
-  jump is harder to test, and when something drove worse it was harder to tell which change caused it.
-- People who needed newer code did not wait. They built custom forks, or borrowed someone else's.
+Two things followed. Each release was a big jump, with months of upstream changes and months of BluePilot changes
+arriving together, which made it harder to test and harder to tell which change caused a problem. And people who
+wanted newer code did not wait: they built custom forks, or borrowed someone else's.
 
 ### Where bp-sunnypilot came from
 
