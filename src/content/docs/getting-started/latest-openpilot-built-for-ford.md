@@ -136,9 +136,3 @@ another look:
 
 If your fork exists for a feature that BluePilot does not have, tell the team about it on
 [Discord](https://discord.gg/z8KAQ4qrkW). It may be worth bringing in.
-
-:::note[Just want sunnypilot on a Ford?]
-There is also a plain build, bp-sunnypilot: sunnypilot with only BluePilot's steering control added, and nothing else.
-It is updated every day from sunnypilot's development code, not from sunnypilot's releases, so it changes often.
-Install URL: `bit.ly/bp-sp`
-:::
