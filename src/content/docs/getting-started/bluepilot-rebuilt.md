@@ -1,139 +1,149 @@
 ---
 title: "BluePilot Rebuilt: Current, Tested, Built for Your Ford"
-description: You don't need a custom fork anymore. BluePilot now takes in sunnypilot's changes every day, automatically. Here is how that works and what still takes time.
+description: BluePilot changed how it is built, tested and released, so that falling behind openpilot and sunnypilot is no longer part of the process. Here is what changed and why it matters for your Ford.
 sidebar:
   label: BluePilot Rebuilt
   order: 9
 ---
 
-BluePilot used to run a long way behind sunnypilot. That is no longer true. BluePilot's development code now picks up
-sunnypilot's changes within about a day, automatically. If you moved to a custom fork to get newer sunnypilot features
-on your Ford, this page explains why you may not need it anymore.
+BluePilot is openpilot for Ford vehicles. It builds on comma's openpilot and on sunnypilot, and adds what a Ford needs:
+its own steering control, Ford speed control features, and a driving screen designed around them.
 
-## A little history
+Between BluePilot 7.0 and 7.1 we rebuilt how BluePilot is developed, tested and released. Three things came out of that work:
 
-Three projects build on each other:
+- **Current.** New work from openpilot and sunnypilot reaches BluePilot's development code within about a day, and
+  each release starts from there.
+- **Tested.** Every change, ours or upstream's, has to pass the same set of automated checks before it goes in.
+- **Built for your Ford.** The Ford code now lives in its own place, so our time goes into improving it and not into
+  re-fitting it to upstream.
 
-1. **openpilot** is comma's software. It has the driving models and the core of the system.
-2. **sunnypilot** starts from openpilot and adds its own features, such as MADS, the Model Selector and speed limit
-   tools.
-3. **BluePilot** starts from sunnypilot and adds what Ford vehicles need: BluePilot's own steering control, the Ford
-   speed control extras, the BluePilot screens and more.
+BluePilot used to run a long way behind the projects it builds on. This page explains why that happened, what we
+changed so that it does not have to happen again, and what it means if you left for a custom fork.
 
-So anything new from comma or sunnypilot has to travel down that development chain before reaching BluePilot.
-"Syncing" is the name for bringing those changes in.
+## BluePilot 7.1: the first result
 
-### The problem
+BluePilot 7.1 was the first release built the new way.
 
-A released version does not take in new sunnypilot or openpilot changes. That was true for bp-1.0 and it is still
-true today: once a release is out, it stays as it is, and newer upstream code comes with the next release. (The
-[version history](/blog/bluepilot-version-history/) walks through each one.)
+| Date | What happened |
+|---|---|
+| June 9, 2026 | The code behind sunnypilot's 2026.002 releases dates from here. Its releases through November are small fixes on it. |
+| November 25, 2026 | The sunnypilot development code that BluePilot 7.1.0 is built on. |
+| November 29, 2026 | BluePilot 7.1.0 is released. sunnypilot's newest release that day is 2026.002.003. |
+| December 27, 2026 | sunnypilot releases 2026.003.000. BluePilot's development code has it the same day. |
 
-The problem was the work between releases. From bp-1.0 through bp-7.0, each new release meant catching up with
-everything comma and sunnypilot had done since the last one, in one go. That was slow because BluePilot's Ford changes
-were written directly into sunnypilot's files. Every time sunnypilot changed one of those files, a person had to sort
-out the two sets of edits by hand, line by line. With thousands of upstream changes a year, that became a large job
-that was done once per release. It took weeks to sort out, and comma and sunnypilot kept moving the whole time, so by
-the time the work was finished BluePilot was already several weeks behind again. In the end it meant slower releases.
+So 7.1.0 shipped on sunnypilot development code that was four days old, 28 days before sunnypilot's own next major
+release. It did not contain everything in 2026.003.000: sunnypilot kept working for another month. It had roughly 70
+percent of the commits sunnypilot made between its June code and that release, which is how 7.1 already carried
+openpilot 0.11.3, support for large models on an external GPU, and Blendful.
 
-Two things followed. Each release was a big jump, with months of upstream changes and months of BluePilot changes
-arriving together, which made it harder to test and harder to tell which change caused a problem. And people who
-wanted newer code did not wait: they built custom forks, or borrowed someone else's.
+This is not a race with sunnypilot. BluePilot depends on their work and on comma's, and their release schedule is
+theirs to set. The point is narrower: catching up with upstream used to take us weeks before every release, and for
+7.1 it took none, because it was already done.
 
-### Where bp-sunnypilot came from
+## Why we needed to change
 
-bp-sunnypilot is a separate story, and it shows the same problem from another side. After BluePilot 7.0, comma started
-shipping devices with a newer AGNOS, the operating system the device runs. BluePilot 7.0 could not install on those
-devices: it needed the older AGNOS, the device could not go back to it automatically, and the install simply failed.
-New owners had no way to get started.
+From bp-1.0 through bp-7.0, BluePilot's Ford changes were written directly into openpilot's and sunnypilot's own
+files. That is the quick way to add a feature, and it is expensive later. Every time upstream changed one of those
+files, a person had to work out by hand how the two sets of edits fit together.
 
-The answer was bp-sunnypilot: sunnypilot with BluePilot's steering control built in. It gave new owners something they
-could install right away and a good Ford experience on their comma, while the work on syncing, testing and updates
-went on to get BluePilot 7.1 released.
+We did that work once per release, all at once. With thousands of upstream changes a year, it took weeks, and comma
+and sunnypilot kept moving the whole time. By the time a merge was finished, we were already several weeks behind
+again. Each release was also a big jump, with months of upstream changes and months of our own arriving together,
+which made it hard to tell which change caused a problem.
 
-### What changed
+People who wanted newer code did not wait. They built custom forks, or borrowed someone else's, and those forks kept
+many Fords on current code when the official releases could not.
 
-Starting with BluePilot 7.1, the project was rebuilt around three ideas:
+The low point came after BluePilot 7.0. comma started shipping devices with a newer AGNOS, the operating system the
+device runs, and 7.0 could not install on them. New owners had no way to get started. Our stopgap was bp-sunnypilot,
+which is sunnypilot with BluePilot's steering control built in. It gave new owners something they could install right
+away while we did the rebuilding described below.
 
-- **Syncing every day instead of once per release.** There is now one line of development, and sunnypilot's changes
-  flow into it daily. The catching up is already done when it is time for a release, so a new release starts out
-  current with sunnypilot's development. Once it is out, it still stays as it is.
-- **Tests on every change.** Nothing goes in, from a person or from a sync, until the same set of automated checks
-  passes. The rule applies to the maintainers too.
-- **BluePilot's code in its own files.** The Ford steering control became a separate library that BluePilot and
-  bp-sunnypilot both use, and the rest of BluePilot's additions moved into their own folders, so most sunnypilot
-  changes no longer collide with them.
+## Rebuilding the architecture
 
-The result is safety and speed.
+Running the old merge more often, or having a script run it, would not have fixed this. The merges were hard because
+of where our code lived. So that is what we changed first.
 
-- **Safety:** changes now arrive in small daily steps, and every step is tested before it goes in. When something
-  drives worse, there are far fewer changes to look through to find the cause.
-- **Speed:** a sunnypilot change now reaches BluePilot's development code in about a day, and releases can come more
-  often because the catching up no longer has to be done first.
-
-## How it works now
-
-Where BluePilot still has to touch one of sunnypilot's files, the edit is small, marked, and kept on a list. That list
-is what lets GitHub do the syncing. Every day, an automated job:
-
-1. Checks sunnypilot for new changes.
-2. Combines them with BluePilot's code.
-3. Runs the full set of tests: it builds the software, runs the automated checks, installs it the way a device would,
-   and replays recorded drives to compare what the software does before and after.
-4. If everything passes, adds the result to BluePilot's development code.
-
-If sunnypilot changed a line that BluePilot also changed, the job stops and asks a maintainer to look. It lists the
-exact files and what each side did, so that is usually a few minutes of work and is done the same day.
-
-A sync never drops a BluePilot feature. If a sunnypilot change gets in the way of one, the feature is rebuilt on top of
-the new code before the sync goes in.
-
-## How current is it?
-
-In the second half of December 2026, sunnypilot's changes were brought into BluePilot's development code on most days.
-
-Two examples.
-
-**The development code.** sunnypilot published its v2026.003.000 release on the morning of December 27, 2026. Those
-changes were in BluePilot's development code the same day, about 13 hours later. One file needed a maintainer; the job
-handled the rest.
-
-**A release.** BluePilot 7.1.0 came out on November 29, 2026, built on sunnypilot's development code from four days
-earlier. sunnypilot's own latest release that day was v2026.002.003, one of a series of small fix releases on code
-from June 2026. sunnypilot released the newer code as v2026.003.000 on December 27. So BluePilot 7.1 gave Ford owners
-the code behind sunnypilot 2026.003.000 four weeks before sunnypilot's release did.
-
-| On November 29, 2026 | sunnypilot's latest release | BluePilot 7.1.0 |
+| | Before (bp-1.0 to bp-7.0) | Now (7.1 and newer) |
 |---|---|---|
-| sunnypilot version in the code | 2026.002.003 | 2026.003.000, still in development |
-| openpilot version | 0.11.2 | 0.11.3 |
-| sunnypilot development included up to | June 2026, plus small fixes | November 25, 2026 |
+| Ford steering control | Written into upstream's car code | A separate library with its own tests, used by BluePilot and bp-sunnypilot |
+| Other BluePilot features | Mixed into upstream files | In BluePilot's own folders |
+| Edits to upstream files | Many, and not tracked | Small, marked, and each one on a list with its reason |
+| Taking in upstream changes | Once per release, by hand, over weeks | Every day, by an automated job |
+| When code collides | Found during the big merge | Reported the same day, with the files named |
 
-## Development code is not a release
+Where BluePilot still has to touch an upstream file, the edit is kept small and recorded on a list. It covers about a
+hundred files today. A check on every proposed change fails if an upstream file was changed without being on that
+list, so the Ford code cannot drift back into upstream's files unnoticed.
 
-This is the part that still takes time, on purpose.
+That list is what makes automation possible. Every day a job checks sunnypilot for new changes, combines them with
+BluePilot's code, runs the checks, and adds the result to BluePilot's development code if they pass. When sunnypilot
+changes a line that BluePilot also changed, the job stops and tells a maintainer exactly which files collided. It is a
+day's worth of upstream changes and not six months' worth, so it is usually sorted out the same day. On December 27
+that was one file. Keeping BluePilot's features working is part of the job: a sync that would break one waits until
+the feature has been rebuilt on the new code.
 
-The daily syncs go into BluePilot's development branch. That branch is where work in progress lands. It is not meant
-for daily driving.
+Small daily steps are also easier to live with. When something starts behaving differently, there is a day of changes
+to look through. And the weeks we used to spend merging now go into the Ford work itself.
 
-A release, such as BluePilot 7.1, is a version of that code that people have driven and checked on real Fords before
-it is offered to everyone. So a release is always a little older than the development code. What has changed is how
-much older: each new release now starts from code that is current with sunnypilot's development, and in some cases it
-may be ahead of sunnypilot's own latest release.
+## Testing every change
+
+Every change proposed for BluePilot's development code runs through seven required checks, whether it comes from a
+contributor, a maintainer or the daily sync:
+
+- **Build.** The release build compiles from scratch.
+- **Static analysis.** Automated code checks catch common mistakes without running anything.
+- **Unit tests.** Small tests check individual pieces of the software, including BluePilot's own.
+- **Recorded-drive replay.** Logs from real drives, Ford drives among them, are fed back through the driving software,
+  and its output is compared with what the current code produces. This is the check that shows a change altered what
+  the software does. A difference fails the check until a maintainer has traced the cause and accepted it.
+- **Install test.** The code is fetched the way the device's installer fetches it, to confirm the Ford steering
+  library arrives intact.
+- **Upstream file list.** The check described above.
+- **Component versions.** The car code, panda firmware and JetLink versions must come from BluePilot's reviewed
+  branches.
+
+Building tells us the software runs. Replay tells us whether its behavior changed. Neither one tells us how it feels
+on the road, so automated checks are the floor and not the whole of testing. Changes to steering behavior are also
+driven on a real Ford, and the contribution template asks for the car, the device, the route and what the logs showed.
+
+The steering library has its own repository and its own required checks, including tests of the safety code that
+limits what the device is allowed to send to the car.
+
+## From development to release
+
+Taking in upstream every day does not mean shipping it to you every day. There are three stages:
+
+1. **Upstream development.** comma and sunnypilot publish their work.
+2. **BluePilot development.** The daily sync and our own changes land here once the checks pass. This is where work
+   in progress lives. It is not meant for daily driving.
+3. **Release.** A maintainer reviews the exact development code against the previous release, the checks must pass on
+   that exact code, and it has been driven on real Fords. Then it gets a version number, such as BluePilot 7.1.
+
+A release stays as it is once it is out. It only gets specific fixes, and a fix to steering or safety is driven
+before it ships. Newer upstream code comes with the next release. That was true for bp-1.0 and is still true.
+
+The goal is not to release as fast as possible. It is to remove the waiting that had nothing to do with quality. Each
+new release now starts from code that is already current with sunnypilot's development, so the time before a release
+goes into testing.
 
 To choose what to install, see [Which version should I install?](/getting-started/which-version-of-bluepilot-should-i-install/).
 
-## If you run a custom fork
+## Bringing the community together
 
-Many people built or borrowed a custom fork because BluePilot was too far behind. If that is your reason, it is worth
-another look:
+Custom forks filled a real gap. When our releases could not keep up, forks kept Ford owners on current code, and a lot
+of good ideas were tried there first.
 
-- New sunnypilot features and models now reach BluePilot quickly, and they arrive already tested together with the
-  Ford code.
-- A custom fork has to redo that work alone, every time sunnypilot changes. Forks that stop keeping up fall behind the
-  same way BluePilot once did.
-- BluePilot's Ford steering control and Ford features are developed and tested here first. A fork carries a copy from
-  whenever it was last updated.
+The main reason for most of them is gone. If you run a fork to get newer openpilot or sunnypilot code on your Ford,
+BluePilot now gets that code within about a day, already tested together with the Ford steering and features. It is
+worth another look.
+
+If you maintain a fork because you built something better, we would like to see it. A change that lands in BluePilot
+is tested with every sync and reaches every Ford owner, and you no longer have to re-fit it each time upstream moves.
+Where it makes sense, bring it here.
+
+BluePilot exists because of openpilot and sunnypilot, and keeping current with them is only the foundation. What we
+want BluePilot to be known for is how it drives a Ford.
 
 Come join the [BluePilot Discord](https://discord.gg/z8KAQ4qrkW) to talk through problems, share ideas, or just see
 what the team is working on.
