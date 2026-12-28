@@ -1,7 +1,8 @@
 ---
-title: Latest openpilot, built for Ford
+title: "BluePilot Rebuilt: Current, Tested, Built for Your Ford"
 description: You don't need a custom fork anymore. BluePilot now takes in sunnypilot's changes every day, automatically. Here is how that works and what still takes time.
 sidebar:
+  label: BluePilot Rebuilt
   order: 9
 ---
 
