@@ -134,5 +134,5 @@ another look:
 - BluePilot's Ford steering control and Ford features are developed and tested here first. A fork carries a copy from
   whenever it was last updated.
 
-If your fork exists for a feature that BluePilot does not have, tell the team about it on
-[Discord](https://discord.gg/z8KAQ4qrkW). It may be worth bringing in.
+Come join the [BluePilot Discord](https://discord.gg/z8KAQ4qrkW) to talk through problems, share ideas, or just see
+what the team is working on.
