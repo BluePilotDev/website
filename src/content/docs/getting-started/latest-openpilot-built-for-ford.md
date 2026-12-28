@@ -79,7 +79,7 @@ is what lets GitHub do the syncing. Every day, an automated job:
 2. Combines them with BluePilot's code.
 3. Runs the full set of tests: it builds the software, runs the automated checks, installs it the way a device would,
    and replays recorded drives to compare what the software does before and after.
-4. If everything passes, adds the result to BluePilot's development code with no person involved.
+4. If everything passes, adds the result to BluePilot's development code.
 
 If sunnypilot changed a line that BluePilot also changed, the job stops and asks a maintainer to look. It lists the
 exact files and what each side did, so that is usually a few minutes of work and is done the same day.
