@@ -4,7 +4,6 @@ description: "Last Updated: 11.20.2026 For a full version history breakdown and 
 sidebar:
   label: Which version should I install?
   order: 2
-lastUpdated: 2026-12-09T12:00:00Z
 wp_url: https://bluepilot.dev/2025/07/13/which-version-of-bluepilot-should-i-install/
 ---
 
@@ -24,3 +23,7 @@ Comma3x- BluePilot 7.1 (bit.ly/bp-71) or BluePilot Current (bit.ly/bp-current)
 Comma4: BluePilot 7.1 (bit.ly/bp-71) or BluePilot Current (bit.ly/bp-current)
 
 TRON ENCRYPTED VEHICLES: installer.comma.ai/BluePilotDev/bp-7.1-tron
+
+sunnypilot with BluePilot steering: bp-sunnypilot (bit.ly/bp-sp). This is sunnypilot with only BluePilot's steering control added, for owners who prefer sunnypilot's screens and features. It follows sunnypilot's development code daily, not sunnypilot's releases.
+
+For how BluePilot keeps current with sunnypilot and openpilot, and why a release is different from development code, see [BluePilot Rebuilt](/blog/bluepilot-rebuilt/).
