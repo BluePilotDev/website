@@ -46,6 +46,7 @@ export default defineConfig({
 					authors: {
 						ajzride: { name: 'ajzride' },
 						'anthony-gambino': { name: 'Anthony Gambino' },
+						nitrobass24: { name: 'nitrobass24' },
 					},
 				}),
 			],
